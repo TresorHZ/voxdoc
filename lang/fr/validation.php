@@ -1,0 +1,68 @@
+<?php
+
+return [
+    'accepted' => ':attribute doit être accepté.',
+    'array' => ':attribute doit être une liste.',
+    'between' => [
+        'numeric' => ':attribute doit être compris entre :min et :max.',
+        'file' => ':attribute doit peser entre :min et :max Ko.',
+        'string' => ':attribute doit contenir entre :min et :max caractères.',
+    ],
+    'boolean' => ':attribute doit être vrai ou faux.',
+    'confirmed' => 'La confirmation de :attribute ne correspond pas.',
+    'current_password' => 'Le mot de passe est incorrect.',
+    'date' => ":attribute n'est pas une date valide.",
+    'email' => ':attribute doit être une adresse e-mail valide.',
+    'exists' => ':attribute sélectionné est invalide.',
+    'file' => ":attribute doit être un fichier.",
+    'in' => ':attribute sélectionné est invalide.',
+    'integer' => ':attribute doit être un nombre entier.',
+    'lowercase' => ':attribute doit être en minuscules.',
+    'max' => [
+        'numeric' => ':attribute ne peut pas dépasser :max.',
+        'file' => ':attribute ne peut pas dépasser :max Ko.',
+        'string' => ':attribute ne peut pas dépasser :max caractères.',
+        'array' => ':attribute ne peut pas contenir plus de :max éléments.',
+    ],
+    'mimes' => ':attribute doit être un fichier de type : :values.',
+    'mimetypes' => ':attribute doit être un fichier de type : :values.',
+    'min' => [
+        'numeric' => ':attribute doit être au moins :min.',
+        'file' => ':attribute doit peser au moins :min Ko.',
+        'string' => ':attribute doit contenir au moins :min caractères.',
+        'array' => ':attribute doit contenir au moins :min éléments.',
+    ],
+    'numeric' => ':attribute doit être un nombre.',
+    'password' => [
+        'letters' => ':attribute doit contenir au moins une lettre.',
+        'mixed' => ':attribute doit contenir une majuscule et une minuscule.',
+        'numbers' => ':attribute doit contenir au moins un chiffre.',
+        'symbols' => ':attribute doit contenir au moins un symbole.',
+        'uncompromised' => ':attribute est apparu dans une fuite de données. Choisissez-en un autre.',
+    ],
+    'regex' => ":attribute n'a pas un format valide.",
+    'required' => 'Le champ :attribute est obligatoire.',
+    'required_with' => 'Le champ :attribute est obligatoire.',
+    'same' => ':attribute et :other doivent être identiques.',
+    'size' => [
+        'numeric' => ':attribute doit être égal à :size.',
+        'file' => ':attribute doit peser :size Ko.',
+        'string' => ':attribute doit contenir :size caractères.',
+    ],
+    'string' => ':attribute doit être du texte.',
+    'unique' => ':attribute est déjà utilisé.',
+    'uploaded' => "Le fichier n'a pas pu être envoyé : il dépasse peut-être la limite de taille du serveur.",
+    'url' => ":attribute n'est pas une adresse web valide.",
+
+    'custom' => [],
+
+    'attributes' => [
+        'name' => 'nom',
+        'email' => 'adresse e-mail',
+        'password' => 'mot de passe',
+        'password_confirmation' => 'confirmation du mot de passe',
+        'file' => 'fichier',
+        'phone' => 'téléphone',
+        'proof' => 'preuve de paiement',
+    ],
+];
