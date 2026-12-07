@@ -1,2 +1,9 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /commandes
+Disallow: /paiement
+Disallow: /abonnement
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://voxdoc.duckdns.org/sitemap.xml

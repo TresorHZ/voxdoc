@@ -1,3 +1,4 @@
+@php($shell = trim($__env->yieldContent('shell', 'site')))
 <!doctype html>
 <html lang="fr">
 <head>
@@ -6,6 +7,16 @@
     <title>@yield('title', 'VoxDoc Africa')</title>
     <meta name="description" content="@yield('description', 'Transformez vos cours, réunions et vocaux WhatsApp en textes clairs : transcription, résumé et points à retenir.')">
     <meta name="theme-color" content="#0f1636">
+    <meta name="robots" content="{{ $shell === 'app' ? 'noindex,nofollow' : trim($__env->yieldContent('robots', 'index,follow')) }}">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VoxDoc Africa">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="@yield('title', 'VoxDoc Africa')">
+    <meta property="og:description" content="@yield('description', 'Transformez vos cours, réunions et vocaux WhatsApp en textes clairs : transcription, résumé et points à retenir.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('og-image.png') }}">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
@@ -16,7 +27,6 @@
     @yield('head')
 </head>
 <body>
-@php($shell = trim($__env->yieldContent('shell', 'site')))
 @if ($shell === 'app')
     @include('voxdoc.partials.app-header')
 @else

@@ -36,3 +36,12 @@ Route::middleware(['auth', \App\Http\Middleware\EnsureAdmin::class])->prefix('ad
     Route::post('/paiements/{payment}/confirmer', [AdminController::class, 'confirmPayment'])->name('admin.pay.confirm');
     Route::post('/paiements/{payment}/rejeter', [AdminController::class, 'rejectPayment'])->name('admin.pay.reject');
 });
+
+Route::get('/sitemap.xml', function () {
+    $urls = [route('home'), route('pricing'), route('terms'), route('privacy')];
+    $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+    foreach ($urls as $u) {
+        $xml .= '<url><loc>' . e($u) . '</loc></url>';
+    }
+    return response($xml . '</urlset>', 200, ['Content-Type' => 'application/xml']);
+})->name('sitemap');

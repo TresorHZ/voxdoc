@@ -1,5 +1,21 @@
 @extends('voxdoc.layout')
-@section('title', 'VoxDoc Africa - Vos enregistrements, en texte clair')
+@section('title', 'VoxDoc Africa : transcrire un audio ou un vocal WhatsApp en texte')
+@section('description', "Transformez un cours, une réunion ou un vocal WhatsApp en texte : transcription en français, résumé et points à retenir. 5 minutes offertes, sans carte bancaire.")
+@section('head')
+@php
+$ld = json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        ['@type' => 'WebSite', 'name' => 'VoxDoc Africa', 'url' => url('/'), 'inLanguage' => 'fr'],
+        ['@type' => 'SoftwareApplication', 'name' => 'VoxDoc Africa', 'applicationCategory' => 'BusinessApplication', 'operatingSystem' => 'Web',
+            'description' => "Transcription audio en français, résumé et points à retenir pour cours, réunions et vocaux WhatsApp.",
+            'inLanguage' => 'fr',
+            'offers' => array_values(array_map(fn ($p) => ['@type' => 'Offer', 'name' => $p['label'], 'price' => (string) $p['price'], 'priceCurrency' => 'XOF'], $plans))],
+    ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+@endphp
+<script type="application/ld+json">{!! $ld !!}</script>
+@endsection
 @section('content')
 
 <section class="hero">

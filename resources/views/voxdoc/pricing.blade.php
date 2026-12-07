@@ -1,5 +1,6 @@
 @extends('voxdoc.layout')
 @section('title', 'Tarifs - VoxDoc Africa')
+@section('description', 'Formules VoxDoc : 5 minutes gratuites, puis 1 500 FCFA ou 4 000 FCFA par mois pour transcrire vos cours, réunions et vocaux WhatsApp.')
 @section('content')
 <section class="section">
     <div class="wrap">
