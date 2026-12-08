@@ -8,6 +8,7 @@
             <a href="{{ route('home') }}#fonctionnement">Fonctionnement</a>
             <a href="{{ route('home') }}#usages">Pour qui</a>
             <a href="{{ route('pricing') }}">Tarifs</a>
+            <a href="{{ route('tips.index') }}">Conseils</a>
             <a href="{{ route('home') }}#questions">Questions</a>
         </nav>
         <div class="header-cta">

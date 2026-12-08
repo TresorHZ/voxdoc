@@ -10,6 +10,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/conditions', 'voxdoc.terms')->name('terms');
 Route::view('/confidentialite', 'voxdoc.privacy')->name('privacy');
+Route::get('/conseils', fn () => view('voxdoc.tips.index', ['articles' => \App\Support\Articles::all()]))->name('tips.index');
+Route::get('/conseils/{slug}', function (string $slug) {
+    $a = \App\Support\Articles::find($slug);
+    abort_unless($a, 404);
+    return view('voxdoc.tips.show', ['a' => $a, 'slug' => $slug]);
+})->name('tips.show');
 Route::get('/tarifs', fn () => view('voxdoc.pricing', ['plans' => Plans::all()]))->name('pricing');
 
 Route::middleware(['auth'])->group(function () {
@@ -38,7 +44,10 @@ Route::middleware(['auth', \App\Http\Middleware\EnsureAdmin::class])->prefix('ad
 });
 
 Route::get('/sitemap.xml', function () {
-    $urls = [route('home'), route('pricing'), route('terms'), route('privacy')];
+    $urls = [route('home'), route('pricing'), route('tips.index'), route('terms'), route('privacy')];
+    foreach (array_keys(\App\Support\Articles::all()) as $slug) {
+        $urls[] = route('tips.show', $slug);
+    }
     $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
     foreach ($urls as $u) {
         $xml .= '<url><loc>' . e($u) . '</loc></url>';

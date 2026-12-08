@@ -49,6 +49,7 @@
                 <a href="{{ route('home') }}#fonctionnement">Fonctionnement</a>
                 <a href="{{ route('pricing') }}">Tarifs</a>
                 <a href="{{ route('home') }}#questions">Questions</a>
+                <a href="{{ route('tips.index') }}">Conseils</a>
                 <a href="{{ route('terms') }}">Conditions</a>
                 <a href="{{ route('privacy') }}">Confidentialité</a>
             </nav>
